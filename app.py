@@ -2640,6 +2640,29 @@ else:
                     use_container_width=True,
                     hide_index=True
                 )
+                # DOWNLOAD PENDING ORDERS
+                pending_download_df = pending_df[available_columns].copy()
+        
+                pending_excel = io.BytesIO()
+        
+                with pd.ExcelWriter(
+                    pending_excel,
+                    engine="openpyxl"
+                ) as writer:
+        
+                    pending_download_df.to_excel(
+                        writer,
+                        index=False,
+                        sheet_name="Pending Orders"
+                    )
+        
+                st.download_button(
+                    label="⬇️ Download Pending",
+                    data=pending_excel.getvalue(),
+                    file_name="pending_orders.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
 
 
         # ====================================================
@@ -2746,6 +2769,29 @@ else:
                     ],
                     use_container_width=True,
                     hide_index=True
+                )
+                # DOWNLOAD CANCELLED ORDERS
+                cancelled_download_df = cancelled_df[available_columns].copy()
+        
+                cancelled_excel = io.BytesIO()
+        
+                with pd.ExcelWriter(
+                    cancelled_excel,
+                    engine="openpyxl"
+                ) as writer:
+        
+                    cancelled_download_df.to_excel(
+                        writer,
+                        index=False,
+                        sheet_name="Cancelled Orders"
+                    )
+        
+                st.download_button(
+                    label="⬇️ Download Cancelled",
+                    data=cancelled_excel.getvalue(),
+                    file_name="cancelled_orders.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
                 )
 
 
