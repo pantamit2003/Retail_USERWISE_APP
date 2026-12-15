@@ -8,6 +8,7 @@ import base64
 import os
 from supabase import create_client
 from expense_page import render_expense_page
+import io
 
 # ============================================================
 # SUPABASE CONFIG
@@ -2510,6 +2511,29 @@ else:
                     hide_index=True
                 )
 
+                 # DOWNLOAD BILLED ORDERS
+                billed_download_df = billed_df[available_columns].copy()
+        
+                billed_excel = io.BytesIO()
+        
+                with pd.ExcelWriter(
+                    billed_excel,
+                    engine="openpyxl"
+                ) as writer:
+        
+                    billed_download_df.to_excel(
+                        writer,
+                        index=False,
+                        sheet_name="Billed Orders"
+                    )
+        
+                st.download_button(
+                    label="⬇️ Download Billed",
+                    data=billed_excel.getvalue(),
+                    file_name="billed_orders.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
 
         # ====================================================
         # PENDING
