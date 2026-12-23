@@ -1712,7 +1712,8 @@ else:
 
                         dash_billed_statuses = [
                             "PUNCHED IN L1",
-                            "PUNCHED IN L3"
+                            "PUNCHED IN L3",
+                            "PUNCHED IN L2"
                         ]
 
                         dash_cancelled_statuses = [
@@ -2381,7 +2382,8 @@ else:
 
         billed_statuses = [
             "PUNCHED IN L1",
-            "PUNCHED IN L3"
+            "PUNCHED IN L3",
+            "PUNCHED IN L2"
         ]
 
         cancelled_statuses = [
