@@ -8,6 +8,7 @@ import base64
 import os
 from supabase import create_client
 from expense_page import render_expense_page
+from day_book_page import render_day_book_page
 import io
 
 # ============================================================
@@ -1547,6 +1548,19 @@ else:
                 use_container_width=True
         ):
             st.session_state.page = "Expense"
+
+            st.rerun()
+
+        # ----------------------------------------------------
+        # DAY BOOK
+        # ----------------------------------------------------
+
+        if st.button(
+            "📒 Day Book",
+            use_container_width=True
+        ):
+
+            st.session_state.page = "Day Book"
 
             st.rerun()
         st.divider()
@@ -3547,3 +3561,11 @@ else:
     elif st.session_state.page == "Expense":
 
         render_expense_page()
+
+    # ========================================================
+    # DAY BOOK
+    # ========================================================
+
+    elif st.session_state.page == "Day Book":
+
+        render_day_book_page(supabase)
