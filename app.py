@@ -9,6 +9,8 @@ import os
 from supabase import create_client
 from expense_page import render_expense_page
 import io
+from expense_page import render_expense_page
+from day_book_page import render_day_book_page
 
 # ============================================================
 # SUPABASE CONFIG
@@ -1550,6 +1552,13 @@ else:
 
             st.rerun()
         st.divider()
+
+        if st.button(
+                "📒 Day Book",
+                use_container_width=True
+        ):
+            st.session_state.page = "Day Book"
+            st.rerun()
 
         # ----------------------------------------------------
         # REFRESH DATA
@@ -3547,3 +3556,8 @@ else:
     elif st.session_state.page == "Expense":
 
         render_expense_page()
+
+    elif st.session_state.page == "Day Book":
+
+    render_day_book_page()
+
