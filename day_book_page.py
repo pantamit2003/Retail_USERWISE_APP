@@ -19,7 +19,6 @@ def render_day_book_page():
         supabase_url = st.secrets["SUPABASE_URL"]
         service_role_key = st.secrets["SUPABASE_SERVICE_ROLE_KEY"]
 
-        # Server-side client. Service role key must remain private.
         storage_client = create_client(
             supabase_url,
             service_role_key
@@ -38,28 +37,22 @@ def render_day_book_page():
 
         st.success("Day Book file loaded successfully.")
 
-        # Excel workbook preview
-        excel_file = pd.ExcelFile(
-            io.BytesIO(file_bytes)
+        # Display only the first Excel sheet
+        df = pd.read_excel(
+            io.BytesIO(file_bytes),
+            sheet_name=0
         )
 
-        for sheet_name in excel_file.sheet_names:
-        
-            df = pd.read_excel(
-                io.BytesIO(file_bytes),
-                sheet_name=sheet_name
-            )
-        
-            st.subheader(f"📄 {sheet_name}")
-        
-            st.dataframe(
-                df,
-                use_container_width=True,
-                height=500,
-                hide_index=True
-            )
-        
-            st.divider()
+        st.subheader("📄 Day Book Preview")
+
+        st.dataframe(
+            df,
+            use_container_width=True,
+            height=500,
+            hide_index=True
+        )
+
+        st.divider()
 
         st.download_button(
             label="⬇️ Download Day Book",
@@ -79,13 +72,4 @@ def render_day_book_page():
         )
 
     except Exception as e:
-        error_text = str(e).lower()
-
-        if "not found" in error_text or "404" in error_text:
-            st.warning(
-                "Day Book file abhi Storage mein available nahi hai."
-            )
-        else:
-            st.error(
-                f"Day Book load nahi ho paya: {e}"
-            )
+        st.error(f"Day Book load nahi ho paya: {e}")
