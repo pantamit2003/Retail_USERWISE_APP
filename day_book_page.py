@@ -43,27 +43,23 @@ def render_day_book_page():
             io.BytesIO(file_bytes)
         )
 
-        sheet_names = excel_file.sheet_names
-
-        if sheet_names:
-            selected_sheet = st.selectbox(
-                "Select Sheet",
-                sheet_names
-            )
-
+        for sheet_name in excel_file.sheet_names:
+        
             df = pd.read_excel(
                 io.BytesIO(file_bytes),
-                sheet_name=selected_sheet
+                sheet_name=sheet_name
             )
-
-            st.subheader(f"Preview: {selected_sheet}")
+        
+            st.subheader(f"📄 {sheet_name}")
+        
             st.dataframe(
                 df,
                 use_container_width=True,
-                height=500
+                height=500,
+                hide_index=True
             )
-
-        st.divider()
+        
+            st.divider()
 
         st.download_button(
             label="⬇️ Download Day Book",
