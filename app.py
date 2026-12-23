@@ -3559,5 +3559,5 @@ else:
 
     elif st.session_state.page == "Day Book":
 
-    render_day_book_page()
+        render_day_book_page()
 
