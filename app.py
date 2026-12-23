@@ -1559,7 +1559,6 @@ else:
         ):
             st.session_state.page = "Day Book"
             st.rerun()
-        st.divider()
 
         # ----------------------------------------------------
         # REFRESH DATA
