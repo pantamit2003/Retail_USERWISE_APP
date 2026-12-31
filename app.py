@@ -2508,6 +2508,7 @@ else:
                         "PARTY",
                         "SKU",
                         "QTY",
+                        "PRICE",
                         "FINAL STATUS"
                     ]
                 )
@@ -2629,6 +2630,7 @@ else:
                         "PARTY",
                         "SKU",
                         "QTY",
+                        "PRICE",
                         "FINAL STATUS"
                     ]
                     if is_admin
@@ -2638,6 +2640,7 @@ else:
                         "PARTY",
                         "SKU",
                         "QTY",
+                        "PRICE",
                         "FINAL STATUS"
                     ]
                 )
