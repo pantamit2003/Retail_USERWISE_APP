@@ -778,6 +778,7 @@ def get_order_activity(
                     "party,"
                     "sku,"
                     "qty,"
+                    "price,"
                     "final_status"
                 )
             )
@@ -855,6 +856,10 @@ def get_order_activity(
 
                     "QTY": row.get(
                         "qty",
+                        0
+                    ),
+                    "PRICE": row.get(
+                        "price",
                         0
                     ),
 
@@ -2493,6 +2498,7 @@ else:
                         "PARTY",
                         "SKU",
                         "QTY",
+                        "PRICE",
                         "FINAL STATUS"
                     ]
                     if is_admin
