@@ -779,6 +779,7 @@ def get_order_activity(
                     "sku,"
                     "qty,"
                     "price,"
+                    "total_sales,"
                     "final_status"
                 )
             )
@@ -860,6 +861,10 @@ def get_order_activity(
                     ),
                     "PRICE": row.get(
                         "price",
+                        0
+                    ),
+                    "TOTAL SALES": row.get(
+                        "total_sales",
                         0
                     ),
 
@@ -2499,6 +2504,7 @@ else:
                         "SKU",
                         "QTY",
                         "PRICE",
+                        "TOTAL SALES",
                         "FINAL STATUS"
                     ]
                     if is_admin
@@ -2509,6 +2515,7 @@ else:
                         "SKU",
                         "QTY",
                         "PRICE",
+                        "TOTAL SALES",
                         "FINAL STATUS"
                     ]
                 )
@@ -2631,6 +2638,7 @@ else:
                         "SKU",
                         "QTY",
                         "PRICE",
+                        "TOTAL SALES",
                         "FINAL STATUS"
                     ]
                     if is_admin
@@ -2641,6 +2649,7 @@ else:
                         "SKU",
                         "QTY",
                         "PRICE",
+                        "TOTAL SALES",
                         "FINAL STATUS"
                     ]
                 )
